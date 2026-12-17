@@ -1,0 +1,39 @@
+name: Descompactar jogo
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "o-mundo-da-laura-3d-github.zip"
+
+permissions:
+  contents: write
+
+jobs:
+  descompactar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descompactar para a raiz
+        run: |
+          set -e
+          rm -rf /tmp/jogo
+          mkdir -p /tmp/jogo
+          unzip -o o-mundo-da-laura-3d-github.zip -d /tmp/jogo
+          INDEX=$(find /tmp/jogo -name index.html | head -n 1)
+          test -n "$INDEX"
+          SRC=$(dirname "$INDEX")
+          cp -a "$SRC"/. .
+          README=$(find /tmp/jogo -maxdepth 3 -iname 'README.md' | head -n 1)
+          if [ -n "$README" ]; then cp -f "$README" ./README.md; fi
+          rm -rf __MACOSX
+          ls -la
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Sem alteracoes para confirmar."
+          else
+            git commit -m "Adicionar index.html e README do jogo"
+            git push
+          fi
