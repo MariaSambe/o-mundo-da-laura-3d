@@ -744,7 +744,7 @@ var PLACES={
   praiaCV:   {name:"Praia da Cidade da Praia",icon:"🏖️",x:338,z:36,ex:334,ez:32,world:"cv"},
   casaYara:  {name:"Casa da Tia Yara",icon:"🌻",x:-31,z:-25,ex:-31,ez:-18.2},
   lojaRoupa: {name:"Loja de Roupa",icon:"👗",x:49,z:-33,ex:42,ez:-33,rot:-Math.PI/2},
-  casaPerpetua:{name:"Casa da Avó Perpétua — Praia",icon:"🌴",x:268,z:42,ex:268,ez:35,world:"cv"},
+  casaPerpetua:{name:"Casa da Avó Perpétua — Calabaceira, Praia",icon:"🌴",x:268,z:42,ex:268,ez:35,world:"cv"},
   paragemPraia:{name:"Paragem da Praia",icon:"🚌",x:282,z:20,ex:282,ez:22.5,world:"cv"},
   paragemAssomada:{name:"Paragem de Assomada",icon:"🚌",x:292,z:-8,ex:294,ez:-8,world:"cv"},
   /* ---- Coimbra (centro x=600) ---- */
@@ -902,6 +902,72 @@ building(PLACES.casaNazu.x,PLACES.casaNazu.z,0xe6dcff,0x7e57c2,"TIA NAZULINA","#
 building(PLACES.casaManel.x,PLACES.casaManel.z,0xd6f5e3,0xff9f1c,"TIO MANEL","#e07b00",-Math.PI/2,{w:10.5,h:5,d:8.5,awning:0xffb703});
 building(PLACES.casaWalter.x,PLACES.casaWalter.z,0xd9ecff,0x2196f3,"TIO WALTER","#1976e8",-Math.PI/2,{w:10.5,h:5,d:8.5,awning:0x7ed6ff});
 building(PLACES.casaPerpetua.x,PLACES.casaPerpetua.z,0xfff0d6,0x2e9e4f,"AVÓ PERPÉTUA 🌴","#2e9e4f",Math.PI,{w:11,h:5.4,d:9,awning:0xffb703});
+(function(){ /* Calabaceira (Praia): comunidade colorida em encosta, casas encostadas com dignidade */
+  var cols=[0xff8fab,0xffd93b,0x7ed6ff,0x95d66b,0xffa26b,0xb388ff,0xfff3b0,0x64d8cb];
+  var roofs=[0xc0392b,0x2e9e4f,0x1976e8,0xff7043,0x7e57c2,0xe07b00];
+  /* socalcos da encosta atrás da casa da avó Perpétua */
+  [[268,50.5,34,1.1],[268,53.5,30,2.2],[268,56,24,3.3]].forEach(function(t){
+    box(t[2],t[3],4.6,0xd9b380,t[0],t[3]/2,t[1]);
+    box(t[2],0.28,4.8,0x7fbf4d,t[0],t[3]+0.12,t[1]);
+  });
+  var rows=[[50.5,1.25,[-13,-8.2,-3.4,3.4,8.2,13]],[53.5,2.35,[-11,-6.4,-1.8,3.2,8,12.2]],[56,3.45,[-8.5,-4,0.8,5.6,10]]];
+  rows.forEach(function(row,ri){
+    row[2].forEach(function(dx,i){
+      var x=268+dx,z=row[0],base=row[1],w=4.1,h=3.1+((i+ri)%3)*0.45;
+      box(w,h,3.6,cols[(i+ri*3)%cols.length],x,base+h/2,z);
+      box(w+0.5,0.38,4.1,roofs[(i+ri)%roofs.length],x,base+h+0.18,z);
+      box(0.95,1.8,0.16,0x7a4a21,x-0.8,base+0.9,z-1.88);
+      box(1.05,1.05,0.16,0xbdeaff,x+0.95,base+1.95,z-1.88);
+      box(1.25,0.32,0.5,0x2e9e4f,x+0.95,base+1.32,z-2.05);
+      sph(0.22,0xff5d8f,x+0.65,base+1.58,z-2.12); sph(0.22,0xffd93b,x+1.25,base+1.58,z-2.12);
+      collide(x,z,2.5);
+    });
+  });
+  /* escadinha e caminho da comunidade */
+  for(var i=0;i<7;i++)box(2.6,0.28,1.05,0xf3dfae,268,0.25+i*0.42,46.8+i*1.15);
+  var sc=sign("CALABACEIRA 🌴",8.6,"#2e9e4f","#ffffff"); sc.position.set(268,6.4,34.2); scene.add(sc);
+  cyl(0.13,0.13,5.2,0x8a5a33,264.2,2.6,34.2); cyl(0.13,0.13,5.2,0x8a5a33,271.8,2.6,34.2);
+  palm(258,38); palm(278,38);
+})();
+(function(){ /* Bem-vindo a Santiago — Cidade da Praia, à chegada do avião */
+  var sw=sign("BEM-VINDO A SANTIAGO 🇨🇻",15,"#003893","#ffffff"); sw.position.set(264,7.2,-29.5); scene.add(sw);
+  var sw2=sign("CIDADE DA PRAIA 🌴",11.5,"#2e9e4f","#ffffff"); sw2.position.set(264,4.9,-29.5); scene.add(sw2);
+  cyl(0.16,0.16,7.4,0x8a5a33,257.2,3.7,-29.5); cyl(0.16,0.16,7.4,0x8a5a33,270.8,3.7,-29.5);
+  collide(257.2,-29.5,0.6); collide(270.8,-29.5,0.6);
+})();
+(function(){ /* Assomada, Santa Catarina: interior verde, floresta e natureza */
+  var sf=sign("ASSOMADA · SANTA CATARINA 🌳",12.5,"#1b7a43","#ffffff"); sf.position.set(300,7,-3.5); scene.add(sf);
+  cyl(0.14,0.14,6.2,0x8a5a33,294.2,3.1,-3.5); cyl(0.14,0.14,6.2,0x8a5a33,305.8,3.1,-3.5);
+  var spots=[[262,-28],[270,-30],[316,-31],[330,-28],[340,-18],[262,-12],[340,2],[318,10],[282,12],[264,16],[336,-34],[286,-34],[312,-36],[256,-22],[344,-8],[266,-2],[334,14],[290,-28],[322,-18],[258,8]];
+  spots.forEach(function(p,i){tree(p[0],p[1],1.05+(i%4)*0.22,[0x1b7a43,0x2e9e4f,0x57b83e,0x37b45c][i%4]);});
+  for(var i=0;i<26;i++){
+    var fx=262+(i*29)%76, fz=-34+(i*17)%42;
+    if(Math.abs(fx-300)<5||Math.abs(fz+12)<4)continue;
+    sph(0.34,[0xff5d8f,0xffd93b,0xff8fab,0xffffff][i%4],fx,0.42,fz);
+    cyl(0.05,0.05,0.55,0x2e9e4f,fx,0.2,fz,scene,6);
+  }
+})();
+(function(){ /* Hiace e Hilux estacionados na paragem da Praia, com nomes visíveis */
+  function wheels(g){[[-1.05,1.45],[1.05,1.45],[-1.05,-1.45],[1.05,-1.45]].forEach(function(p){
+    var w=cyl(0.52,0.52,0.36,0x26324a,p[0],0.52,p[1],g,20); w.rotation.z=Math.PI/2;
+    var hub=cyl(0.24,0.24,0.4,0xffffff,p[0],0.52,p[1],g,16); hub.rotation.z=Math.PI/2;});}
+  var hiace=new THREE.Group(); hiace.position.set(276,0,16.5); hiace.rotation.y=0.12; scene.add(hiace);
+  box(2.35,2.15,5.4,0xffffff,0,1.65,0,hiace);
+  box(2.4,0.55,5.45,0x2e9e4f,0,0.78,0,hiace);
+  box(2.05,0.85,0.18,0xbdeaff,0,2.05,2.72,hiace);
+  [-1.7,-0.55,0.6,1.75].forEach(function(z){box(0.14,0.8,0.9,0xbdeaff,-1.2,2.0,z,hiace);box(0.14,0.8,0.9,0xbdeaff,1.2,2.0,z,hiace);});
+  var sh=sign("HIACE → ASSOMADA",3.6,"#2e9e4f","#ffffff"); sh.position.set(0,3.15,0); hiace.add(sh);
+  wheels(hiace); collide(276,16.5,3.1);
+  var hilux=new THREE.Group(); hilux.position.set(288.5,0,16.5); hilux.rotation.y=-0.1; scene.add(hilux);
+  box(2.3,0.95,5.2,0x1976e8,0,1.05,0,hilux);
+  box(2.1,1.15,2.15,0x2196f3,0,1.95,0.75,hilux);
+  box(1.9,0.72,1.9,0xbdeaff,0,2.05,0.78,hilux);
+  box(2.15,0.62,2.25,0x0d47a1,0,1.45,-1.55,hilux);
+  box(1.7,0.42,1.7,0xffd93b,0,1.95,-1.55,hilux);
+  var sx=sign("HILUX → ASSOMADA",3.6,"#1976e8","#ffffff"); sx.position.set(0,3.15,0); hilux.add(sx);
+  wheels(hilux); collide(288.5,16.5,3.1);
+})();
+
 (function(){ /* Santiago: Praia (sul) ⇄ Assomada (interior, norte) */
   var sp=sign("PRAIA 🌴",7,"#039be5","#ffffff"); sp.position.set(CVX+2,4.8,33); scene.add(sp);
   cyl(0.13,0.13,4.8,0x8a5a33,CVX-1.6,2.4,33); cyl(0.13,0.13,4.8,0x8a5a33,CVX+5.6,2.4,33);
@@ -909,7 +975,7 @@ building(PLACES.casaPerpetua.x,PLACES.casaPerpetua.z,0xfff0d6,0x2e9e4f,"AVÓ PER
   cyl(0.13,0.13,4.8,0x8a5a33,CVX-4,2.4,-16.5); cyl(0.13,0.13,4.8,0x8a5a33,CVX+4,2.4,-16.5);
   var sr=sign("ASSOMADA ⛰️ ↑ · PRAIA 🌴 ↓",8.6,"#ff7043","#ffffff"); sr.position.set(CVX-13,4.2,2); sr.rotation.y=0.35; scene.add(sr);
   cyl(0.13,0.13,4.2,0x8a5a33,CVX-13,2.1,2);
-  [[282,20,"PARAGEM DA PRAIA 🚌🚕"],[292,-8,"PARAGEM DE ASSOMADA 🚌🚕"]].forEach(function(p){
+  [[282,20,"PARAGEM DA PRAIA · HIACE · HILUX"],[292,-8,"PARAGEM DE ASSOMADA · HIACE · HILUX"]].forEach(function(p){
     var g=new THREE.Group(); g.position.set(p[0],0,p[1]); scene.add(g);
     box(4.6,0.22,2.2,0x1976e8,0,3.15,0,g);
     [[-2,-0.9],[2,-0.9],[-2,0.9],[2,0.9]].forEach(function(q){cyl(0.11,0.11,3.15,0x607d8b,q[0],1.57,q[1],g);});
@@ -1626,7 +1692,7 @@ var PEOPLE={
     line:"Laura! Que bom ver-te outra vez em Cabo Verde! Vamos nadar e apanhar conchas juntas?",
     q:["🇨🇻 Cabo Verde","Quantas ilhas tem Cabo Verde?","🇨🇻","10",["5","20"],"Quantas ilhas tem Cabo Verde?"]},
   perpetua:{name:"Avó Perpétua",emoji:"🌴",world:"cv",place:"casaPerpetua",
-    line:"Minha netinha Laura! A avó Perpétua mora aqui na Praia, capital de Cabo Verde, na ilha de Santiago. Depois apanhamos táxi ou autocarro para Assomada, para ver a bisavó Julinha!",
+    line:"Minha netinha Laura! A avó Perpétua mora aqui na Calabaceira, na Praia, capital de Cabo Verde, na ilha de Santiago. Depois apanhamos a Hiace ou a Hilux para Assomada, no interior verde, para ver a bisavó Julinha!",
     q:["🇨🇻 Cabo Verde","Qual é a capital de Cabo Verde, onde mora a avó Perpétua?","🌴 Santiago","Praia",["Assomada","Mindelo"],"Qual é a capital de Cabo Verde? Praia, Assomada ou Mindelo?"]},
   julinha:{name:"Bisavó Julinha",emoji:"👵🏾",world:"cv",place:"casaJulinha",
     line:"Minha bisneta Laura! Chegaste a Assomada! Que sodade eu tinha de ti! Vem cá dar um abraço à bisavó Julinha.",
@@ -2707,7 +2773,7 @@ var MISSIONS=[
   emoji:"🌸",need:3,points:[[-5.5,0.5],[5.5,0.5],[0,9.5]],flowers:true},
  {type:"flight",place:"aeroporto",destWorld:"cv",icon:"✈️",go:"Vai ao Aeroporto: férias em Cabo Verde!",sub:"Vamos de avião visitar a família! 🇨🇻"},
  {type:"talk",place:"casaPerpetua",person:"perpetua",icon:"🌴",go:"Abraça a avó Perpétua na Praia",sub:"Capital de Cabo Verde, ilha de Santiago!"},
- {type:"talk",place:"casaJulinha",person:"julinha",icon:"👵🏾",go:"Táxi ou autocarro para Assomada: abraça a bisavó Julinha",sub:"Ela tinha tantas sodades de ti!"},
+ {type:"talk",place:"casaJulinha",person:"julinha",icon:"👵🏾",go:"Hiace ou Hilux para Assomada: abraça a bisavó Julinha",sub:"Ela tinha tantas sodades de ti!"},
  {type:"talk",place:"casaManel",person:"manel",icon:"🥭",go:"Visita o tio Manel",sub:"Mangas docinhas da mangueira!"},
  {type:"talk",place:"casaNazu",person:"nazulina",icon:"🌺",go:"Visita a tia Nazulina (Nazu)",sub:"Cheira a cachupa boa!"},
  {type:"talk",place:"casaWalter",person:"walter",icon:"⚽",go:"Visita o tio Walter",sub:"Futebol na praia com o tio!"},
@@ -3528,8 +3594,8 @@ function restoreObjectiveAfterTravel(){
   }
 }
 function travelArrivalText(dest,vehicle){
-  if(dest==="cv")return ["🇨🇻 Bem-vinda à Praia, Cabo Verde, Laura! A avó Perpétua mora aqui 🌴 — depois táxi 🚕 ou autocarro 🚌 para Assomada, para a bisavó Julinha! 👵🏾",
-    "Bem-vinda à Praia, Cabo Verde, Laura!"];
+  if(dest==="cv")return ["🇨🇻 Bem-vindo a Santiago — Cidade da Praia, Laura! A avó Perpétua mora na Calabaceira 🌴 — depois Hiace 🚐 ou Hilux 🛻 para Assomada, no interior verde, para a bisavó Julinha! 👵🏾",
+    "Bem-vindo a Santiago, Cidade da Praia, Laura!"];
   if(dest==="coimbra")return ["🎓 Chegámos a Coimbra, Laura! A tia Mayara estuda aqui! 🦋",
     "Chegámos a Coimbra, Laura! A tia Mayara espera por ti na universidade, junto ao rio Mondego!"];
   if(dest==="braga")return ["🌸 Chegámos a Braga, Laura! A tia Luísa, o tio Júnior, o Santiago e a tia Indira esperam por ti!",
@@ -3682,7 +3748,7 @@ function openTravelMission(m){
 function openFlightPanel(m){
   var toCV=m.destWorld==="cv";
   showPanel(toCV?"✈️ Aeroporto — Férias em Cabo Verde 🇨🇻":"✈️ Aeroporto de Cabo Verde",
-    toCV?"<p>A mala está feita 🧳, o bilhete está na mão 🎫 e o avião cor-de-rosa espera na pista!</p><p>Chegas à <b>Praia 🌴</b>, capital de Cabo Verde na ilha de Santiago, onde mora a <b>avó Perpétua</b>. Depois apanhas <b>táxi 🚕 ou autocarro 🚌 para Assomada ⛰️</b>, onde moram a <b>bisavó Julinha 👵🏾</b>, a <b>tia Nazulina 🌺</b> e o <b>tio Manel 🥭</b>.</p>"
+    toCV?"<p>A mala está feita 🧳, o bilhete está na mão 🎫 e o avião cor-de-rosa espera na pista!</p><p>Chegas a <b>Santiago — Cidade da Praia 🌴</b>, onde mora a <b>avó Perpétua</b>, na Calabaceira. Depois apanhas a <b>Hiace 🚐 ou a Hilux 🛻 para Assomada 🌳</b>, no interior verde de Santa Catarina, onde moram a <b>bisavó Julinha 👵🏾</b>, a <b>tia Nazulina 🌺</b> e o <b>tio Manel 🥭</b>.</p>"
         :"<p>As férias foram maravilhosas! A família de Cabo Verde acena adeus 👋 e a <b>mãe Sevien</b>, a <b>irmã Luciene</b> e a <b>tia Maria</b> esperam por ti em casa.</p>",
     [{label:toCV?"✈️ Entrar no avião e voar!":"✈️ Voar de volta para casa!",cls:"blue",fn:function(){
         startFlight(m.destWorld,function(){completeMission(20);});
@@ -3736,8 +3802,8 @@ var EXTRA_LINES={
   rita:["A biblioteca da universidade tem livros mais velhos que os nossos avós!","Estudar é como treinar o cérebro para ficar forte."],
   tomas:["Os patos do Mondego conhecem-me: vêm sempre quando chego!","Um dia quero ser capitão de um barco no rio."],
   martim:["Neste parque faço amigos novos todas as semanas. Hoje és tu!","O escorrega azul é o mais rápido. Queres experimentar?"],
-  perpetua:["Na Praia há o Plateau, o mercado e o mar azul mesmo aqui ao pé.","Para Assomada vamos de táxi depressa ou de autocarro a ver as montanhas, tu escolhes!"],
-  julinha:["Sodade é uma palavra que só o coração entende, minha bisneta.","Assomada fica no interior de Santiago, entre montanhas verdes. Conta-me da escola, Laura!"],
+  perpetua:["Na Praia há o Plateau, o mercado e o mar azul mesmo aqui ao pé.","Para Assomada vamos de Hilux depressa ou de Hiace a ver as árvores e as montanhas verdes, tu escolhes!"],
+  julinha:["Sodade é uma palavra que só o coração entende, minha bisneta.","Assomada, em Santa Catarina, fica no interior verde de Santiago, entre árvores e montanhas. Conta-me da escola, Laura!"],
   nazulina:["A cachupa de hoje tem feijão, milho e muito amor da tia Nazu.","As flores da minha janela abriram para te receber, Laura."],
   manel:["A mangueira deu mangas docinhas este ano. Leva algumas para a mãe!","Quem sobe à mangueira mais depressa? Tu ou o tio Manel?"],
   walter:["Treinei o remate a semana toda. Hoje marcamos golos juntos!","Correr na praia faz as pernas fortes e o coração contente."],
@@ -4527,9 +4593,9 @@ var GREETINGS={
   praca:"⛲ A fonte da praça faz plim-plim e os pássaros cantam. As tias Maria, Yara e Mayara estão aqui!",
   igreja:"⛪ A igreja está cheia de música e das tuas amigas. Cantar juntas faz o coração crescer!",
   aeroporto:"✈️ O avião cor-de-rosa espera na pista. Próxima paragem: Praia, Cabo Verde 🇨🇻 — avó Perpétua na Praia e bisavó Julinha em Assomada!",
-  aeroportoCV:"✈️ Chegaste à Praia, capital de Cabo Verde, na ilha de Santiago! A avó Perpétua mora aqui; a bisavó Julinha espera em Assomada — vai de táxi 🚕 ou autocarro 🚌!",
-  casaPerpetua:"🌴 A casa da avó Perpétua na Praia, capital de Cabo Verde (ilha de Santiago). Daqui apanhas táxi 🚕 ou autocarro 🚌 para Assomada, onde mora a bisavó Julinha!",
-  paragemPraia:"🚌🚕 Paragem da Praia: táxi depressa ou autocarro a ver as montanhas até Assomada!",
+  aeroportoCV:"✈️ Chegaste à Praia, capital de Cabo Verde, na ilha de Santiago! A avó Perpétua mora aqui; a bisavó Julinha espera em Assomada — vai de Hiace 🚐 ou Hilux 🛻!",
+  casaPerpetua:"🌴 A casa da avó Perpétua na Calabaceira, Praia, capital de Cabo Verde (ilha de Santiago), numa comunidade colorida em encosta. Daqui apanhas a Hiace 🚐 ou a Hilux 🛻 para Assomada, no interior verde, onde mora a bisavó Julinha!",
+  paragemPraia:"🚌🚕 Paragem da Praia: Hilux depressa ou Hiace a ver a natureza até Assomada!",
   paragemAssomada:"🚌🚕 Paragem de Assomada: táxi ou autocarro de volta à Praia, para casa da avó Perpétua!",
   lojaRoupa:"👗 A Loja de Roupa da D. Moda: vestidos, pijamas, laços e coroas para a Laura brilhar!",
   casaJulinha:"👵🏾 A casa da bisavó Julinha em Assomada, no interior de Santiago, cheira a bolo e a abraços. Ela tinha tantas sodades de ti!",
@@ -5037,7 +5103,7 @@ function confirmTravel(destWorld,vehicle){
   var cb=travelMissionCallback(destWorld);
   if(cb){startTravel(destWorld,vehicle,cb);return;}
   var wi=WORLD_INFO[destWorld];
-  var who={cv:"a <b>avó Perpétua 🌴 na Praia</b> e, de táxi ou autocarro para Assomada, a <b>bisavó Julinha 👵🏾</b>, a <b>tia Nazulina 🌺</b> e o <b>tio Manel 🥭</b>",
+  var who={cv:"a <b>avó Perpétua 🌴 na Praia</b> e, de Hiace ou Hilux para Assomada, a <b>bisavó Julinha 👵🏾</b>, a <b>tia Nazulina 🌺</b> e o <b>tio Manel 🥭</b>",
     coimbra:"a <b>tia Mayara 🦋</b> na universidade e o <b>rio Mondego 🌊</b>",
     braga:"a <b>tia Luísa 💐</b>, o <b>tio Júnior 😄</b>, o primo <b>Santiago 🧸</b> e a <b>tia Indira 🌺</b> com a família",
     pt:"a <b>mãe Sevien 💖</b>, a <b>irmã Luciene 👧🏾</b>, a <b>tia Maria 🌸</b> e as gatinhas <b>Mia e Pérola 🐱</b>"}[destWorld];
@@ -5264,7 +5330,7 @@ function openHelp(){
     "💖 <b>Família e amizades:</b> toda a gente anda pela cidade a fazer a sua vida — vai à escola, à igreja, ao supermercado, ao parque e ao trabalho, e conversa uns com os outros. Fala com as pessoas, responde a desafios, ajuda-as e dá abraços para ganhares corações ❤️ e recompensas.<br>"+
     "🐱 <b>Mia e Pérola:</b> as tuas gatinhas andam junto a casa, dormem ao sol e às vezes seguem-te. Acaricia, alimenta com ração do supermercado e brinca com elas.<br>"+
     "🏠 <b>Casa:</b> vives com a mãe Sevien, a irmã Luciene e a tia Maria. A tia Yara mora na casinha verde pertinho.<br>"+
-    "🧳 <b>Viajar:</b> carrega em 🧳 Viajar e escolhe autocarro 🚌 (pela estrada e pelas pontes 🌉, sentada lá dentro a ver pela janela) ou avião ✈️ (a voar, sentada lá dentro): <b>Coimbra 🎓</b> para visitar a tia Mayara na universidade e o rio Mondego, <b>Braga 🌸</b> para a tia Luísa, o tio Júnior, o primo Santiago e a tia Indira, e <b>Cabo Verde 🇨🇻</b> para a avó Perpétua na Praia e a bisavó Julinha, a tia Nazulina e o tio Manel em Assomada (táxi ou autocarro entre as duas). Nas <b>férias de verão ☀️</b>, a tia Mayara vem visitar-te a casa!<br>"+
+    "🧳 <b>Viajar:</b> carrega em 🧳 Viajar e escolhe autocarro 🚌 (pela estrada e pelas pontes 🌉, sentada lá dentro a ver pela janela) ou avião ✈️ (a voar, sentada lá dentro): <b>Coimbra 🎓</b> para visitar a tia Mayara na universidade e o rio Mondego, <b>Braga 🌸</b> para a tia Luísa, o tio Júnior, o primo Santiago e a tia Indira, e <b>Cabo Verde 🇨🇻</b> para a avó Perpétua na Praia e a bisavó Julinha, a tia Nazulina e o tio Manel em Assomada (Hiace ou Hilux entre as duas). Nas <b>férias de verão ☀️</b>, a tia Mayara vem visitar-te a casa!<br>"+
     "📚 <b>Aprender:</b> histórias e perguntas de matemática, português, ciências, emoções, amizade, dinheiro e segurança — na escola, na biblioteca e com toda a gente.<br>"+
     "🗺️ <b>Mapa:</b> vai de autocarro a qualquer sítio, ou carrega em <b>👣 Mostrar o caminho a pé</b> e segue as <b>setinhas cor-de-rosa no chão</b> até lá — elas mexem-se, refazem-se enquanto andas e desaparecem quando chegares. Carrega no ✕ para as esconder.<br>"+
     "💬 <b>Conversas:</b> o que as pessoas dizem aparece <b>escrito no ecrã</b>, sem voz a falar sempre. Só nas perguntas há um botão 🔊 para ouvir, se quiseres.<br>"+
@@ -5359,7 +5425,7 @@ var taxiWheels=[];
   taxi.position.set(258,0,-30); taxi.rotation.y=0.6; taxi.rotation.order="YXZ";
 })();
 function rideTo(destPlace,vehicle,price,onDone){
-  if(price>0&&coins<price){toast("🪙 Precisas de "+price+" moedas para o "+(vehicle==="taxi"?"táxi":"autocarro")+". Responde a perguntas para ganhar moedas!",3400);sfx("bad");return;}
+  if(price>0&&coins<price){toast("🪙 Precisas de "+price+" moedas para o "+(vehicle==="taxi"?"Hilux":"Hiace")+". Responde a perguntas para ganhar moedas!",3400);sfx("bad");return;}
   if(price>0){coins-=price;refreshHUD();}
   prepareTravel();
   startBusRide(destPlace,function(){
@@ -5373,9 +5439,9 @@ function transportButtons(fromZone){
   var dest=toAssomada?PLACES.casaJulinha:PLACES.casaPerpetua;
   var destName=toAssomada?"Assomada ⛰️ (bisavó Julinha)":"Praia 🌴 (avó Perpétua)";
   return [
-    {label:"🚕 Táxi para "+destName,sub:"Depressa, pela estrada das montanhas · 5 moedas",cls:"pinkb",
+    {label:"🛻 Hilux para "+destName,sub:"Depressa, pela estrada das montanhas · 5 moedas",cls:"pinkb",
      fn:function(){rideTo(dest,"taxi",5);}},
-    {label:"🚌 Autocarro para "+destName,sub:"Devagarinho, a ver a paisagem · 2 moedas",cls:"green",
+    {label:"🚐 Hiace para "+destName,sub:"Devagarinho, a ver a paisagem verde · 2 moedas",cls:"green",
      fn:function(){rideTo(dest,"bus",2);}}
   ];
 }
